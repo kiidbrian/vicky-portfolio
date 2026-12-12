@@ -72,22 +72,6 @@ export default function About() {
           </ul>
         </div>
       </section>
-
-      <section className="row" aria-labelledby="affiliations-heading">
-        <h2 id="affiliations-heading" className="row-head">
-          Affiliations
-        </h2>
-        <div className="row-body">
-          <ul className="plain-list">
-            <li>Ghana Bar Association</li>
-            <li>Chartered Institute of Arbitrators, Ghana Chapter</li>
-            <li>Association of Young Arbitrators</li>
-            <li>
-              UNODC Network of Women in Law and Policy Against Organized Crime
-            </li>
-          </ul>
-        </div>
-      </section>
     </div>
   );
 }
