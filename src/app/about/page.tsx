@@ -1,115 +1,93 @@
+import type {Metadata} from "next";
+import Image from "next/image";
+import portrait from "../../../public/images/v4.jpeg";
+
+export const metadata: Metadata = {
+  title: "About",
+  description:
+    "Victoria Paintsil is a lawyer working in international dispute resolution, with a focus on the legal questions raised by artificial intelligence.",
+  alternates: {canonical: "/about"},
+};
+
 export default function About() {
   return (
-    <div className="section sec-intro">
-      <div className="v-line"></div>
-      <div className="container">
-        <div className="row">
-          <div className="col-lg-7 mx-auto">
-            <div className="content" data-aos="fade-up">
-              <div className="v-line"></div>
-              <h2 className="heading mb-5">Introduction</h2>
+    <div className="wrap">
+      <header className="page-title">
+        <h1>About</h1>
+        <p>
+          A lawyer working in international dispute resolution, with a growing
+          focus on the legal questions raised by artificial intelligence.
+        </p>
+      </header>
 
-              <p className="mb-5">
-                I&apos;m Victoria Paintsil, an attorney with a diverse
-                background in law, arbitration, and community advocacy. With
-                experience spanning Ghana, the UK, and beyond, I bring a unique
-                perspective to legal practice, combining international exposure,
-                a commitment to social impact, and innovative thinking. My
-                journey in law began in India, where I studied for five years,
-                and has since taken me to the Ghana Bar Association, the
-                Attorney General&apos;s office, and prominent arbitration
-                bodies.
-              </p>
-
-              <div className="education-section mb-5">
-                <h3 className="heading3">Education & Qualifications</h3>
-                <ul className="qualification-list">
-                  <li>LLB, India</li>
-                  <li>LLM, Alternative Dispute Resolution, Ghana</li>
-                  <li>
-                    Professional Memberships:
-                    <ul>
-                      <li>
-                        Member, Chartered Institute of Arbitrators (Ghana
-                        Chapter)
-                      </li>
-                      <li>Member, Association of Young Arbitrators (AYA)</li>
-                      <li>
-                        Member, Network of Women in Law and Policy Against
-                        Organized Crime (UNODC)
-                      </li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="experience-section mb-5">
-                <h3 className="heading3">Experience</h3>
-                <ul className="qualification-list">
-                  <li>
-                    <h5>Work at Attorney General&apos;s Office (Ghana)</h5>
-                    <p>
-                      As a representative of the Office of the Attorney General
-                      and Ministry of Justice, I have participated in civil
-                      litigation and investor-state disputes. My work has
-                      focused on upholding justice and advocating for a fair
-                      legal system in Ghana and across borders.
-                    </p>
-                  </li>
-                  <li>
-                    <h5>Projects in Tech and Entrepreneurship</h5>
-                    <p>
-                      I co-founded{" "}
-                      <a
-                        href="https://box2ship.co"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        Box2Ship
-                      </a>
-                      , a tech-driven shipping solution in Scotland, where I
-                      provide legal guidance and support the startup&apos;s
-                      mission to revolutionise shipping services. This project
-                      aligns with my interest in using technology to create
-                      impactful, scalable solutions
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
-              <div className="expertise-section mb-5">
-                <h3 className="heading3">Areas of Expertise</h3>
-                <ul className="qualification-list">
-                  <li>
-                    <h5>International Arbitration</h5>
-                    <ul>
-                      <li>Commercial Arbitration</li>
-                      <li>Investment Treaty Arbitration</li>
-                      <li>Cross-border Dispute Resolution</li>
-                    </ul>
-                  </li>
-                  <li>
-                    <h5>Civil Litigation</h5>
-                    <ul>
-                      <li>Complex Commercial Litigation</li>
-                      <li>Public Law Litigation</li>
-                      <li>Constitutional Law</li>
-                    </ul>
-                  </li>
-                  <li>
-                    <h5>Corporate Law & Technology</h5>
-                    <ul>
-                      <li>Tech Startup Advisory</li>
-                      <li>Corporate Governance</li>
-                      <li>Regulatory Compliance</li>
-                    </ul>
-                  </li>
-                </ul>
-              </div>
-            </div>
+      <section className="row" aria-labelledby="profile-heading">
+        <h2 id="profile-heading" className="row-head">
+          Profile
+        </h2>
+        <div className="row-body">
+          <div className="portrait about-portrait">
+            <Image
+              src={portrait}
+              alt="Victoria Paintsil, seated"
+              sizes="16rem"
+              placeholder="blur"
+            />
           </div>
+          <p>
+            I am a lawyer whose practice centres on international dispute
+            resolution. My work has included civil litigation, constitutional
+            matters and investor-state disputes, which has given me a close view
+            of how states prepare for, conduct and defend international
+            arbitration.
+          </p>
+          <p>
+            Alongside that practice, I research and write on artificial
+            intelligence: how it is being governed, how it is entering legal
+            practice and arbitral procedure, and the disputes it is likely to
+            produce. I am interested in the point where these two fields meet,
+            and in what lawyers and tribunals will need to understand as they
+            do.
+          </p>
         </div>
-      </div>
+      </section>
+
+      <section className="row" aria-labelledby="education-heading">
+        <h2 id="education-heading" className="row-head">
+          Education
+        </h2>
+        <div className="row-body">
+          <ul className="entries">
+            <li>
+              <h3>LL.M., Alternative Dispute Resolution</h3>
+              <p>University of Ghana School of Law</p>
+            </li>
+            <li>
+              <h3>Certificate in International Arbitration</h3>
+              <p>SOAS University of London</p>
+            </li>
+            <li>
+              <h3>LL.B.</h3>
+              <p>India</p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section className="row" aria-labelledby="affiliations-heading">
+        <h2 id="affiliations-heading" className="row-head">
+          Affiliations
+        </h2>
+        <div className="row-body">
+          <ul className="plain-list">
+            <li>Ghana Bar Association</li>
+            <li>Chartered Institute of Arbitrators, Ghana Chapter</li>
+            <li>Association of Young Arbitrators</li>
+            <li>
+              UNODC Network of Women in Law and Policy Against Organized Crime
+            </li>
+          </ul>
+        </div>
+      </section>
     </div>
   );
 }

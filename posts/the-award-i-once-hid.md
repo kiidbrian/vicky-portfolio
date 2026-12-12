@@ -1,10 +1,9 @@
 ---
 title: "The Award I Once Hid"
 date: "2025-12-19"
-excerpt: "A comprehensive examination of the financial and temporal aspects of arbitration cases administered by the London Court of International Arbitration (LCIA)."
+excerpt: "A reflection on an undergraduate award for conduct, and why integrity and composure matter in legal practice, arbitration and negotiation."
+listed: false
 ---
-
-The Award I Once Hid
 
 When I received the Best International Student award during my undergraduate studies in India, I quietly tucked it away. Unlike others whose awards celebrated academic excellence or technical brilliance, mine was for conduct. At the time, I didn’t quite know what to make of that. It felt intangible, something you couldn’t measure or display with grades, publications, or certificates.
 
@@ -18,5 +17,4 @@ Today, as I reflect on my professional journey, from the courtroom to internatio
 
 I used to think the award didn’t mean much because it wasn’t about performance. Now I see it as a quiet affirmation of values, of character, ethics, and humanity, the very things that form the foundation of lasting impact.
 
-So no, I no longer hide it.
-It stands today as a reminder that excellence is not only what you achieve, but how you achieve it.
+So no, I no longer hide it. It stands today as a reminder that excellence is not only what you achieve, but how you achieve it.
