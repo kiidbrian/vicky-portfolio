@@ -1,63 +1,68 @@
 "use client";
 
-import {useState, useEffect} from "react";
+import {useEffect, useState} from "react";
+import {GA_TRACKING_ID} from "@/lib/gtag";
+
+const STORAGE_KEY = "cookie-consent";
+
+function readConsent(): string | null {
+  try {
+    return localStorage.getItem(STORAGE_KEY);
+  } catch {
+    return null;
+  }
+}
+
+function saveConsent(value: "accepted" | "declined") {
+  try {
+    localStorage.setItem(STORAGE_KEY, value);
+  } catch {
+    // Storage unavailable (private mode); the choice applies to this visit only.
+  }
+}
 
 export default function CookieConsent() {
-  const [showConsent, setShowConsent] = useState(false);
+  const [show, setShow] = useState(false);
 
   useEffect(() => {
-    const consent = localStorage.getItem("cookie-consent");
-    if (!consent) {
-      setShowConsent(true);
+    // Google Analytics is the only thing that sets cookies. Vercel Analytics
+    // is cookieless, so the notice is only needed when GA is configured.
+    if (GA_TRACKING_ID && !readConsent()) {
+      setShow(true);
     }
   }, []);
 
-  const acceptCookies = () => {
-    localStorage.setItem("cookie-consent", "accepted");
-    setShowConsent(false);
-    // Enable analytics
+  const choose = (value: "accepted" | "declined") => {
+    saveConsent(value);
+    setShow(false);
     window.gtag?.("consent", "update", {
-      analytics_storage: "granted",
+      analytics_storage: value === "accepted" ? "granted" : "denied",
     });
   };
 
-  const declineCookies = () => {
-    localStorage.setItem("cookie-consent", "declined");
-    setShowConsent(false);
-    // Disable analytics
-    window.gtag?.("consent", "update", {
-      analytics_storage: "denied",
-    });
-  };
-
-  if (!showConsent) {
-    return null;
-  }
+  if (!show) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 bg-gray-900 text-white p-4 z-50">
-      <div className="max-w-4xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
-        <div className="text-sm">
-          <p>
-            We use cookies to analyze site traffic and optimize your site
-            experience. By accepting, you consent to our use of cookies for
-            analytics purposes.
-          </p>
-        </div>
-        <div className="flex gap-2">
-          <button
-            onClick={declineCookies}
-            className="px-4 py-2 text-sm border border-gray-600 rounded hover:bg-gray-800 transition-colors"
-          >
-            Decline
-          </button>
-          <button
-            onClick={acceptCookies}
-            className="px-4 py-2 text-sm bg-blue-600 rounded hover:bg-blue-700 transition-colors"
-          >
-            Accept
-          </button>
-        </div>
+    <div className="cookie-notice" role="region" aria-label="Cookie notice">
+      <p>
+        This site uses analytics cookies to understand which pages are read.
+        You can accept or decline them.
+      </p>
+      <div className="cookie-actions">
+        <button
+          type="button"
+          className="cookie-decline"
+          onClick={() => choose("declined")}
+        >
+          Decline
+        </button>
+        <button
+          type="button"
+          className="cookie-accept"
+          onClick={() => choose("accepted")}
+        >
+          Accept
+        </button>
       </div>
     </div>
   );

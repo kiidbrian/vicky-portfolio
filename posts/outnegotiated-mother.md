@@ -1,6 +1,7 @@
 ---
 title: "Why My Toddlers Are Better Negotiators Than Most Lawyers I Know"
 date: "2025-07-11"
+listed: false
 excerpt: "At just two and three years old, my toddlers have mastered negotiation tactics that rival seasoned lawyers — from strategic timing to emotional leverage. Turns out, the best crash course in deal-making isn't law school... it's parenting."
 ---
 

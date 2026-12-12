@@ -1,66 +1,101 @@
 import type {Metadata} from "next";
-// import localFont from "next/font/local";
-import "bootstrap/dist/css/bootstrap.min.css";
-import "./../../public/fonts/icomoon/style.css";
-import "./../../public/fonts/flaticon/font/flaticon.css";
-import "./../../public/css/tiny-slider.css";
-import "./../../public/css/aos.css";
-import "./../../public/css/style.css";
+import {Literata, Public_Sans} from "next/font/google";
 
 import "./globals.css";
-import BootstrapWrapper from "./bootstrap-client";
-import PageLayout from "./pageLayout";
-import Preloader from "./components/preloader/Preloader";
+import Header from "./components/header/Header";
+import Footer from "./components/footer/Footer";
 import GoogleAnalytics from "./components/analytics/GoogleAnalytics";
 import VercelAnalytics from "./components/analytics/VercelAnalytics";
 import CookieConsent from "./components/analytics/CookieConsent";
+import {SITE} from "@/lib/site";
+
+const literata = Literata({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  display: "swap",
+  variable: "--font-literata",
+});
+
+const publicSans = Public_Sans({
+  subsets: ["latin"],
+  display: "swap",
+  variable: "--font-public-sans",
+});
 
 export const metadata: Metadata = {
-  title: "Victoria Paintsil",
-  description:
-    "Victoria Paintsil - Experienced Assistant State Attorney at the Government of Ghana | Expert in Legal Representation, International Law & Arbitration | Providing Professional Legal Services and Consultation",
+  metadataBase: new URL(SITE.url),
+  title: {
+    default: `${SITE.name} | Artificial Intelligence and International Dispute Resolution`,
+    template: `%s | ${SITE.name}`,
+  },
+  description: SITE.description,
   keywords: [
     "Victoria Paintsil",
-    "Assistant State Attorney",
-    "Legal Representation",
-    "Legal Services",
-    "Legal Advice",
-    "Legal Consultation",
-    "Arbitration",
-    "International Law",
-    "State Attorney",
+    "artificial intelligence and law",
+    "AI governance",
+    "international arbitration",
+    "investment arbitration",
+    "investor-state dispute settlement",
+    "international dispute resolution",
+    "Ghana",
   ],
+  authors: [{name: SITE.name, url: SITE.url}],
+  alternates: {canonical: "/"},
   openGraph: {
-    title: "Victoria Paintsil",
-    description: "Assistant State Attorney for the Government of Ghana",
+    type: "website",
+    url: SITE.url,
+    siteName: SITE.name,
+    title: SITE.name,
+    description: SITE.description,
+    images: [{url: "/images/v2.jpeg", width: 771, height: 1080, alt: SITE.name}],
   },
+  twitter: {
+    card: "summary",
+    title: SITE.name,
+    description: SITE.description,
+  },
+};
+
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: SITE.name,
+  url: SITE.url,
+  jobTitle: "Lawyer",
+  description: SITE.description,
+  email: `mailto:${SITE.email}`,
+  sameAs: [SITE.linkedin],
+  knowsAbout: [
+    "Artificial intelligence and law",
+    "International arbitration",
+    "Investment arbitration",
+    "International dispute resolution",
+  ],
+  alumniOf: [
+    {"@type": "CollegeOrUniversity", name: "University of Ghana School of Law"},
+    {"@type": "CollegeOrUniversity", name: "SOAS University of London"},
+  ],
 };
 
 export default function RootLayout({
   children,
-}: // children,
-Readonly<{
+}: Readonly<{
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en-GB" className={`${literata.variable} ${publicSans.variable}`}>
       <body>
-        {/* Site under renovation message */}
+        <a className="skip-link" href="#main">
+          Skip to content
+        </a>
+        <Header />
+        <main id="main">{children}</main>
+        <Footer />
 
-        {/* Commented out original code */}
-        <div className="site-mobile-menu site-navbar-target">
-          <div className="site-mobile-menu-header">
-            <div className="site-mobile-menu-close">
-              <span className="icofont-close js-menu-toggle"></span>
-            </div>
-          </div>
-          <div className="site-mobile-menu-body"></div>
-        </div>
-        <Preloader />
-        <BootstrapWrapper />
-        <PageLayout>{children}</PageLayout>
-
-        {/* Analytics */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{__html: JSON.stringify(personJsonLd)}}
+        />
         <GoogleAnalytics />
         <VercelAnalytics />
         <CookieConsent />

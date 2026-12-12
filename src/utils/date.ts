@@ -1,7 +1,11 @@
 export function formatDate(date: string): string {
-  return new Date(date).toLocaleDateString("en-US", {
+  if (!date) return "";
+  const parsed = new Date(date);
+  if (Number.isNaN(parsed.getTime())) return date;
+  return parsed.toLocaleDateString("en-GB", {
     year: "numeric",
     month: "long",
     day: "numeric",
+    timeZone: "UTC",
   });
 }
