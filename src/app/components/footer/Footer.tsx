@@ -22,8 +22,8 @@ export default function Footer() {
         </ul>
         <p>
           &copy; {new Date().getFullYear()} {SITE.name}. Site by{" "}
-          <a href="https://paapa.dev" target="_blank" rel="noopener">
-            Braen
+          <a href="https://brianpaintsil.dev" target="_blank" rel="noopener">
+            brianpaintsil.dev
           </a>
           .
         </p>
